@@ -1883,7 +1883,622 @@ class RiderWaiteDeckManager {
             "Meaning": "Manifestation, resourcefulness, power, inspired action",
             "Reversed": "Manipulation, poor planning, untapped talents"
         ],
-        // Add remaining cards here
+        "The High Priestess": [
+            "Arcanum": "2",
+            "Element": "Water",
+            "Astrological": "Moon",
+            "Keywords": "Intuition, sacred knowledge, divine feminine, subconscious",
+            "Meaning": "Intuition, sacred knowledge, divine feminine, the subconscious mind",
+            "Reversed": "Secrets, disconnected from intuition, withdrawal"
+        ],
+        "The Empress": [
+            "Arcanum": "3",
+            "Element": "Earth",
+            "Astrological": "Venus",
+            "Keywords": "Femininity, beauty, nature, nurturing, abundance",
+            "Meaning": "Femininity, beauty, nature, nurturing, abundance",
+            "Reversed": "Creative block, dependence on others, lack of growth"
+        ],
+        "The Emperor": [
+            "Arcanum": "4",
+            "Element": "Fire",
+            "Astrological": "Aries",
+            "Keywords": "Authority, structure, control, father figure",
+            "Meaning": "Authority, establishment, structure, father figure",
+            "Reversed": "Domination, excessive control, lack of discipline, inflexibility"
+        ],
+        "The Hierophant": [
+            "Arcanum": "5",
+            "Element": "Earth",
+            "Astrological": "Taurus",
+            "Keywords": "Spiritual wisdom, religious beliefs, tradition, institutions",
+            "Meaning": "Spiritual wisdom, religious beliefs, conformity, tradition, institutions",
+            "Reversed": "Personal beliefs, freedom, challenging the status quo"
+        ],
+        "The Lovers": [
+            "Arcanum": "6",
+            "Element": "Air",
+            "Astrological": "Gemini",
+            "Keywords": "Love, harmony, relationships, values alignment, choices",
+            "Meaning": "Love, harmony, relationships, values alignment, choices",
+            "Reversed": "Self-love, disharmony, imbalance, misalignment of values"
+        ],
+        "The Chariot": [
+            "Arcanum": "7",
+            "Element": "Water",
+            "Astrological": "Cancer",
+            "Keywords": "Control, willpower, success, determination, action",
+            "Meaning": "Control, willpower, success, action, determination",
+            "Reversed": "Lack of control, lack of direction, aggression"
+        ],
+        "Strength": [
+            "Arcanum": "8",
+            "Element": "Fire",
+            "Astrological": "Leo",
+            "Keywords": "Strength, courage, patience, control, compassion",
+            "Meaning": "Strength, courage, persuasion, influence, compassion",
+            "Reversed": "Inner strength, self-doubt, low energy, raw emotion"
+        ],
+        "The Hermit": [
+            "Arcanum": "9",
+            "Element": "Earth",
+            "Astrological": "Virgo",
+            "Keywords": "Soul searching, introspection, inner guidance, solitude",
+            "Meaning": "Soul searching, introspection, being alone, inner guidance",
+            "Reversed": "Isolation, loneliness, withdrawal"
+        ],
+        "Wheel of Fortune": [
+            "Arcanum": "10",
+            "Element": "Fire",
+            "Astrological": "Jupiter",
+            "Keywords": "Good luck, karma, life cycles, destiny, turning point",
+            "Meaning": "Good luck, karma, life cycles, destiny, a turning point",
+            "Reversed": "Bad luck, resistance to change, breaking cycles"
+        ],
+        "Justice": [
+            "Arcanum": "11",
+            "Element": "Air",
+            "Astrological": "Libra",
+            "Keywords": "Justice, fairness, truth, cause and effect, law",
+            "Meaning": "Justice, fairness, truth, cause and effect, law",
+            "Reversed": "Unfairness, lack of accountability, dishonesty"
+        ],
+        "The Hanged Man": [
+            "Arcanum": "12",
+            "Element": "Water",
+            "Astrological": "Neptune",
+            "Keywords": "Pause, surrender, letting go, new perspectives",
+            "Meaning": "Pause, surrender, letting go, new perspectives",
+            "Reversed": "Delays, resistance, stalling, indecision"
+        ],
+        "Death": [
+            "Arcanum": "13",
+            "Element": "Water",
+            "Astrological": "Scorpio",
+            "Keywords": "Endings, change, transformation, transition",
+            "Meaning": "Endings, change, transformation, transition",
+            "Reversed": "Resistance to change, personal transformation, inner purging"
+        ],
+        "Temperance": [
+            "Arcanum": "14",
+            "Element": "Fire",
+            "Astrological": "Sagittarius",
+            "Keywords": "Balance, moderation, patience, purpose, meaning",
+            "Meaning": "Balance, moderation, patience, purpose",
+            "Reversed": "Imbalance, excess, self-healing, re-alignment"
+        ],
+        "The Devil": [
+            "Arcanum": "15",
+            "Element": "Earth",
+            "Astrological": "Capricorn",
+            "Keywords": "Shadow self, attachment, addiction, restriction, sexuality",
+            "Meaning": "Shadow self, attachment, addiction, restriction, sexuality",
+            "Reversed": "Releasing limiting beliefs, exploring dark thoughts, detachment"
+        ],
+        "The Tower": [
+            "Arcanum": "16",
+            "Element": "Fire",
+            "Astrological": "Mars",
+            "Keywords": "Sudden change, upheaval, chaos, revelation, awakening",
+            "Meaning": "Sudden change, upheaval, chaos, revelation, awakening",
+            "Reversed": "Personal transformation, fear of change, averting disaster"
+        ],
+        "The Star": [
+            "Arcanum": "17",
+            "Element": "Air",
+            "Astrological": "Aquarius",
+            "Keywords": "Hope, faith, purpose, renewal, spirituality",
+            "Meaning": "Hope, faith, purpose, renewal, spirituality",
+            "Reversed": "Lack of faith, despair, self-trust, disconnection"
+        ],
+        "The Moon": [
+            "Arcanum": "18",
+            "Element": "Water",
+            "Astrological": "Pisces",
+            "Keywords": "Illusion, fear, anxiety, subconscious, intuition",
+            "Meaning": "Illusion, fear, anxiety, subconscious, intuition",
+            "Reversed": "Release of fear, repressed emotion, inner confusion"
+        ],
+        "The Sun": [
+            "Arcanum": "19",
+            "Element": "Fire",
+            "Astrological": "Sun",
+            "Keywords": "Positivity, fun, warmth, success, vitality",
+            "Meaning": "Positivity, fun, warmth, success, vitality",
+            "Reversed": "Inner child, feeling down, overly optimistic"
+        ],
+        "Judgement": [
+            "Arcanum": "20",
+            "Element": "Fire",
+            "Astrological": "Pluto",
+            "Keywords": "Judgement, rebirth, inner calling, absolution",
+            "Meaning": "Judgement, rebirth, inner calling, absolution",
+            "Reversed": "Self-doubt, inner critic, ignoring the call"
+        ],
+        "The World": [
+            "Arcanum": "21",
+            "Element": "Earth",
+            "Astrological": "Saturn",
+            "Keywords": "Completion, integration, accomplishment, travel",
+            "Meaning": "Completion, integration, accomplishment, travel",
+            "Reversed": "Seeking personal closure, short-cut to success, delays"
+        ],
+
+        // MINOR ARCANA - WANDS (Fire)
+        "Ace of Wands": [
+            "Arcanum": "Ace",
+            "Suit": "Wands",
+            "Element": "Fire",
+            "Keywords": "Inspiration, new opportunities, growth, potential",
+            "Meaning": "Inspiration, new opportunities, growth, potential",
+            "Reversed": "Emerging creativity, lack of direction, distractions"
+        ],
+        "Two of Wands": [
+            "Arcanum": "2",
+            "Suit": "Wands",
+            "Element": "Fire",
+            "Keywords": "Future planning, progress, decisions, discovery",
+            "Meaning": "Future planning, progress, decisions, discovery",
+            "Reversed": "Personal goals, inner alignment, fear of unknown, lack of planning"
+        ],
+        "Three of Wands": [
+            "Arcanum": "3",
+            "Suit": "Wands",
+            "Element": "Fire",
+            "Keywords": "Progress, expansion, foresight, overseas opportunities",
+            "Meaning": "Progress, expansion, foresight, overseas opportunities",
+            "Reversed": "Playing small, lack of foresight, unexpected delays"
+        ],
+        "Four of Wands": [
+            "Arcanum": "4",
+            "Suit": "Wands",
+            "Element": "Fire",
+            "Keywords": "Celebration, joy, harmony, relaxation, homecoming",
+            "Meaning": "Celebration, joy, harmony, relaxation, homecoming",
+            "Reversed": "Personal celebration, inner harmony, conflict with others"
+        ],
+        "Five of Wands": [
+            "Arcanum": "5",
+            "Suit": "Wands",
+            "Element": "Fire",
+            "Keywords": "Conflict, disagreements, competition, tension, diversity",
+            "Meaning": "Conflict, disagreements, competition, tension, diversity",
+            "Reversed": "Inner conflict, conflict avoidance, tension release"
+        ],
+        "Six of Wands": [
+            "Arcanum": "6",
+            "Suit": "Wands",
+            "Element": "Fire",
+            "Keywords": "Success, public recognition, progress, self-confidence",
+            "Meaning": "Success, public recognition, progress, self-confidence",
+            "Reversed": "Private achievement, self-definition, fall from grace, egotism"
+        ],
+        "Seven of Wands": [
+            "Arcanum": "7",
+            "Suit": "Wands",
+            "Element": "Fire",
+            "Keywords": "Challenge, competition, protection, perseverance",
+            "Meaning": "Challenge, competition, protection, perseverance",
+            "Reversed": "Exhaustion, giving up, overwhelmed"
+        ],
+        "Eight of Wands": [
+            "Arcanum": "8",
+            "Suit": "Wands",
+            "Element": "Fire",
+            "Keywords": "Movement, fast paced change, action, alignment",
+            "Meaning": "Movement, fast paced change, action, alignment, air travel",
+            "Reversed": "Delays, frustration, resisting change, internal alignment"
+        ],
+        "Nine of Wands": [
+            "Arcanum": "9",
+            "Suit": "Wands",
+            "Element": "Fire",
+            "Keywords": "Resilience, courage, persistence, test of faith, boundaries",
+            "Meaning": "Resilience, courage, persistence, test of faith, boundaries",
+            "Reversed": "Inner resources, struggle, overwhelm, defensive, paranoia"
+        ],
+        "Ten of Wands": [
+            "Arcanum": "10",
+            "Suit": "Wands",
+            "Element": "Fire",
+            "Keywords": "Burden, extra responsibility, hard work, completion",
+            "Meaning": "Burden, extra responsibility, hard work, completion",
+            "Reversed": "Doing it all, carrying the burden, delegation, release"
+        ],
+        "Page of Wands": [
+            "Arcanum": "Page",
+            "Suit": "Wands",
+            "Element": "Fire",
+            "Keywords": "Inspiration, ideas, discovery, limitless potential, free spirit",
+            "Meaning": "Inspiration, ideas, discovery, limitless potential, free spirit",
+            "Reversed": "Newly-formed ideas, redirecting energy, self-limiting beliefs"
+        ],
+        "Knight of Wands": [
+            "Arcanum": "Knight",
+            "Suit": "Wands",
+            "Element": "Fire",
+            "Keywords": "Energy, passion, inspired action, adventure, impulsiveness",
+            "Meaning": "Energy, passion, inspired action, adventure, impulsiveness",
+            "Reversed": "Passion project, haste, scattered energy, delays, frustration"
+        ],
+        "Queen of Wands": [
+            "Arcanum": "Queen",
+            "Suit": "Wands",
+            "Element": "Fire",
+            "Keywords": "Courage, confidence, independence, social butterfly, determination",
+            "Meaning": "Courage, confidence, independence, social butterfly, determination",
+            "Reversed": "Self-respect, self-confidence, introverted, re-establish sense of self"
+        ],
+        "King of Wands": [
+            "Arcanum": "King",
+            "Suit": "Wands",
+            "Element": "Fire",
+            "Keywords": "Natural-born leader, vision, entrepreneur, honor",
+            "Meaning": "Natural-born leader, vision, entrepreneur, honour",
+            "Reversed": "Impulsiveness, haste, ruthless, high expectations"
+        ],
+
+        // MINOR ARCANA - CUPS (Water)
+        "Ace of Cups": [
+            "Arcanum": "Ace",
+            "Suit": "Cups",
+            "Element": "Water",
+            "Keywords": "Love, new relationships, compassion, creativity",
+            "Meaning": "Love, new relationships, compassion, creativity",
+            "Reversed": "Self-love, intuition, repressed emotions"
+        ],
+        "Two of Cups": [
+            "Arcanum": "2",
+            "Suit": "Cups",
+            "Element": "Water",
+            "Keywords": "Unified love, partnership, mutual attraction, relationships",
+            "Meaning": "Unified love, partnership, mutual attraction",
+            "Reversed": "Self-love, break-ups, disharmony, distrust"
+        ],
+        "Three of Cups": [
+            "Arcanum": "3",
+            "Suit": "Cups",
+            "Element": "Water",
+            "Keywords": "Celebration, friendship, creativity, collaborations",
+            "Meaning": "Celebration, friendship, creativity, collaborations",
+            "Reversed": "Independence, alone time, hardcore partying, 'three's a crowd'"
+        ],
+        "Four of Cups": [
+            "Arcanum": "4",
+            "Suit": "Cups",
+            "Element": "Water",
+            "Keywords": "Meditation, contemplation, apathy, reevaluation",
+            "Meaning": "Meditation, contemplation, apathy, reevaluation",
+            "Reversed": "Retreat, withdrawal, checking in for alignment"
+        ],
+        "Five of Cups": [
+            "Arcanum": "5",
+            "Suit": "Cups",
+            "Element": "Water",
+            "Keywords": "Regret, failure, disappointment, pessimism",
+            "Meaning": "Regret, failure, disappointment, pessimism",
+            "Reversed": "Personal setbacks, self-forgiveness, moving on"
+        ],
+        "Six of Cups": [
+            "Arcanum": "6",
+            "Suit": "Cups",
+            "Element": "Water",
+            "Keywords": "Revisiting the past, childhood memories, innocence, joy",
+            "Meaning": "Revisiting the past, childhood memories, innocence, joy",
+            "Reversed": "Living in the past, forgiveness, lacking playfulness"
+        ],
+        "Seven of Cups": [
+            "Arcanum": "7",
+            "Suit": "Cups",
+            "Element": "Water",
+            "Keywords": "Opportunities, choices, wishful thinking, illusion",
+            "Meaning": "Opportunities, choices, wishful thinking, illusion",
+            "Reversed": "Alignment, personal values, overwhelmed by choices"
+        ],
+        "Eight of Cups": [
+            "Arcanum": "8",
+            "Suit": "Cups",
+            "Element": "Water",
+            "Keywords": "Disappointment, abandonment, withdrawal, escapism",
+            "Meaning": "Disappointment, abandonment, withdrawal, escapism",
+            "Reversed": "Trying one more time, indecision, aimless drifting, walking away"
+        ],
+        "Nine of Cups": [
+            "Arcanum": "9",
+            "Suit": "Cups",
+            "Element": "Water",
+            "Keywords": "Contentment, satisfaction, gratitude, wish come true",
+            "Meaning": "Contentment, satisfaction, gratitude, wish come true",
+            "Reversed": "Inner happiness, materialism, dissatisfaction, indulgence"
+        ],
+        "Ten of Cups": [
+            "Arcanum": "10",
+            "Suit": "Cups",
+            "Element": "Water",
+            "Keywords": "Divine love, blissful relationships, harmony, alignment",
+            "Meaning": "Divine love, blissful relationships, harmony, alignment",
+            "Reversed": "Disconnection, misaligned values, struggling relationships"
+        ],
+        "Page of Cups": [
+            "Arcanum": "Page",
+            "Suit": "Cups",
+            "Element": "Water",
+            "Keywords": "Creative opportunities, intuitive messages, curiosity, possibility",
+            "Meaning": "Creative opportunities, intuitive messages, curiosity, possibility",
+            "Reversed": "New ideas, doubting intuition, creative blocks, emotional immaturity"
+        ],
+        "Knight of Cups": [
+            "Arcanum": "Knight",
+            "Suit": "Cups",
+            "Element": "Water",
+            "Keywords": "Creativity, romance, charm, imagination, beauty",
+            "Meaning": "Creativity, romance, charm, imagination, beauty",
+            "Reversed": "Overactive imagination, unrealistic, jealous, moody"
+        ],
+        "Queen of Cups": [
+            "Arcanum": "Queen",
+            "Suit": "Cups",
+            "Element": "Water",
+            "Keywords": "Compassion, warmth, kindness, intuition, healer, counsellor",
+            "Meaning": "Compassion, warmth, kindness, intuition, healer, counsellor",
+            "Reversed": "Inner feelings, self-care, self-love, co-dependency"
+        ],
+        "King of Cups": [
+            "Arcanum": "King",
+            "Suit": "Cups",
+            "Element": "Water",
+            "Keywords": "Emotionally balanced, compassionate, diplomatic",
+            "Meaning": "Emotionally balanced, compassionate, diplomatic",
+            "Reversed": "Self-compassion, inner feelings, moodiness, emotionally manipulative"
+        ],
+
+        // MINOR ARCANA - SWORDS (Air)
+        "Ace of Swords": [
+            "Arcanum": "Ace",
+            "Suit": "Swords",
+            "Element": "Air",
+            "Keywords": "Breakthroughs, new ideas, mental clarity, success",
+            "Meaning": "Breakthroughs, new ideas, mental clarity, success",
+            "Reversed": "Inner clarity, re-thinking an idea, clouded judgement"
+        ],
+        "Two of Swords": [
+            "Arcanum": "2",
+            "Suit": "Swords",
+            "Element": "Air",
+            "Keywords": "Difficult decisions, weighing options, an impasse, avoidance",
+            "Meaning": "Difficult decisions, weighing up options, an impasse, avoidance",
+            "Reversed": "Indecision, confusion, information overload, stalemate"
+        ],
+        "Three of Swords": [
+            "Arcanum": "3",
+            "Suit": "Swords",
+            "Element": "Air",
+            "Keywords": "Heartbreak, emotional pain, sorrow, grief, hurt",
+            "Meaning": "Heartbreak, emotional pain, sorrow, grief, hurt",
+            "Reversed": "Negative self-talk, releasing pain, optimism, forgiveness"
+        ],
+        "Four of Swords": [
+            "Arcanum": "4",
+            "Suit": "Swords",
+            "Element": "Air",
+            "Keywords": "Rest, relaxation, meditation, contemplation, recuperation",
+            "Meaning": "Rest, relaxation, meditation, contemplation, recuperation",
+            "Reversed": "Exhaustion, burn-out, deep contemplation, stagnation"
+        ],
+        "Five of Swords": [
+            "Arcanum": "5",
+            "Suit": "Swords",
+            "Element": "Air",
+            "Keywords": "Conflict, disagreements, competition, defeat, winning at all costs",
+            "Meaning": "Conflict, disagreements, competition, defeat, winning at all costs",
+            "Reversed": "Reconciliation, making amends, past resentment"
+        ],
+        "Six of Swords": [
+            "Arcanum": "6",
+            "Suit": "Swords",
+            "Element": "Air",
+            "Keywords": "Transition, change, rite of passage, releasing baggage",
+            "Meaning": "Transition, change, rite of passage, releasing baggage",
+            "Reversed": "Personal transition, resistance to change, unfinished business"
+        ],
+        "Seven of Swords": [
+            "Arcanum": "7",
+            "Suit": "Swords",
+            "Element": "Air",
+            "Keywords": "Betrayal, deception, getting away with something, acting strategically",
+            "Meaning": "Betrayal, deception, getting away with something, acting strategically",
+            "Reversed": "Imposter syndrome, self-deceit, keeping secrets"
+        ],
+        "Eight of Swords": [
+            "Arcanum": "8",
+            "Suit": "Swords",
+            "Element": "Air",
+            "Keywords": "Negative thoughts, self-imposed restriction, imprisonment, victim mentality",
+            "Meaning": "Negative thoughts, self-imposed restriction, imprisonment, victim mentality",
+            "Reversed": "Self-limiting beliefs, inner critic, releasing negative thoughts, open to new perspectives"
+        ],
+        "Nine of Swords": [
+            "Arcanum": "9",
+            "Suit": "Swords",
+            "Element": "Air",
+            "Keywords": "Anxiety, worry, fear, depression, nightmares",
+            "Meaning": "Anxiety, worry, fear, depression, nightmares",
+            "Reversed": "Inner turmoil, deep-seated fears, secrets, releasing worry"
+        ],
+        "Ten of Swords": [
+            "Arcanum": "10",
+            "Suit": "Swords",
+            "Element": "Air",
+            "Keywords": "Painful endings, deep wounds, betrayal, loss, crisis",
+            "Meaning": "Painful endings, deep wounds, betrayal, loss, crisis",
+            "Reversed": "Recovery, regeneration, resisting an inevitable end"
+        ],
+        "Page of Swords": [
+            "Arcanum": "Page",
+            "Suit": "Swords",
+            "Element": "Air",
+            "Keywords": "New ideas, curiosity, thirst for knowledge, new ways of communicating",
+            "Meaning": "New ideas, curiosity, thirst for knowledge, new ways of communicating",
+            "Reversed": "Self-expression, all talk and no action, haphazard action, haste"
+        ],
+        "Knight of Swords": [
+            "Arcanum": "Knight",
+            "Suit": "Swords",
+            "Element": "Air",
+            "Keywords": "Ambitious, action-oriented, driven to succeed, fast-thinking",
+            "Meaning": "Ambitious, action-oriented, driven to succeed, fast-thinking",
+            "Reversed": "Restless, unfocused, impulsive, burn-out"
+        ],
+        "Queen of Swords": [
+            "Arcanum": "Queen",
+            "Suit": "Swords",
+            "Element": "Air",
+            "Keywords": "Independent, unbiased judgement, clear boundaries, direct communication",
+            "Meaning": "Independent, unbiased judgement, clear boundaries, direct communication",
+            "Reversed": "Overly-emotional, easily influenced, bitchy, cold-hearted"
+        ],
+        "King of Swords": [
+            "Arcanum": "King",
+            "Suit": "Swords",
+            "Element": "Air",
+            "Keywords": "Mental clarity, intellectual power, authority, truth",
+            "Meaning": "Mental clarity, intellectual power, authority, truth",
+            "Reversed": "Quiet power, inner truth, misuse of power, manipulation"
+        ],
+
+        // MINOR ARCANA - PENTACLES (Earth)
+        "Ace of Pentacles": [
+            "Arcanum": "Ace",
+            "Suit": "Pentacles",
+            "Element": "Earth",
+            "Keywords": "A new financial or career opportunity, manifestation, abundance",
+            "Meaning": "A new financial or career opportunity, manifestation, abundance",
+            "Reversed": "Lost opportunity, lack of planning, poor financial choices"
+        ],
+        "Two of Pentacles": [
+            "Arcanum": "2",
+            "Suit": "Pentacles",
+            "Element": "Earth",
+            "Keywords": "Multiple priorities, time management, prioritisation, adaptability",
+            "Meaning": "Multiple priorities, time management, prioritisation, adaptability",
+            "Reversed": "Over-committed, disorganisation, reprioritisation"
+        ],
+        "Three of Pentacles": [
+            "Arcanum": "3",
+            "Suit": "Pentacles",
+            "Element": "Earth",
+            "Keywords": "Teamwork, collaboration, learning, implementation",
+            "Meaning": "Teamwork, collaboration, learning, implementation",
+            "Reversed": "Disharmony, misalignment, working alone"
+        ],
+        "Four of Pentacles": [
+            "Arcanum": "4",
+            "Suit": "Pentacles",
+            "Element": "Earth",
+            "Keywords": "Saving money, security, conservatism, scarcity, control",
+            "Meaning": "Saving money, security, conservatism, scarcity, control",
+            "Reversed": "Over-spending, greed, self-protection"
+        ],
+        "Five of Pentacles": [
+            "Arcanum": "5",
+            "Suit": "Pentacles",
+            "Element": "Earth",
+            "Keywords": "Financial loss, poverty, lack mindset, isolation, worry",
+            "Meaning": "Financial loss, poverty, lack mindset, isolation, worry",
+            "Reversed": "Recovery from financial loss, spiritual poverty"
+        ],
+        "Six of Pentacles": [
+            "Arcanum": "6",
+            "Suit": "Pentacles",
+            "Element": "Earth",
+            "Keywords": "Giving, receiving, sharing wealth, generosity, charity",
+            "Meaning": "Giving, receiving, sharing wealth, generosity, charity",
+            "Reversed": "Self-care, unpaid debts, one-sided charity"
+        ],
+        "Seven of Pentacles": [
+            "Arcanum": "7",
+            "Suit": "Pentacles",
+            "Element": "Earth",
+            "Keywords": "Long-term view, sustainable results, perseverance, investment",
+            "Meaning": "Long-term view, sustainable results, perseverance, investment",
+            "Reversed": "Lack of long-term vision, limited success, question whether you are investing in the right things"
+        ],
+        "Eight of Pentacles": [
+            "Arcanum": "8",
+            "Suit": "Pentacles",
+            "Element": "Earth",
+            "Keywords": "Apprenticeship, repetitive tasks, mastery, skill development",
+            "Meaning": "Apprenticeship, repetitive tasks, mastery, skill development",
+            "Reversed": "Self-development, perfectionism, misdirected activity"
+        ],
+        "Nine of Pentacles": [
+            "Arcanum": "9",
+            "Suit": "Pentacles",
+            "Element": "Earth",
+            "Keywords": "Abundance, luxury, self-sufficiency, financial independence",
+            "Meaning": "Abundance, luxury, self-sufficiency, financial independence",
+            "Reversed": "Self-worth, over-investment in work, hustling"
+        ],
+        "Ten of Pentacles": [
+            "Arcanum": "10",
+            "Suit": "Pentacles",
+            "Element": "Earth",
+            "Keywords": "Wealth, financial security, family, long-term success, contribution",
+            "Meaning": "Wealth, financial security, family, long-term success, contribution",
+            "Reversed": "The dark side of wealth, financial failure, loneliness"
+        ],
+        "Page of Pentacles": [
+            "Arcanum": "Page",
+            "Suit": "Pentacles",
+            "Element": "Earth",
+            "Keywords": "Manifestation, financial opportunity, skill development",
+            "Meaning": "Manifestation, financial opportunity, skill development",
+            "Reversed": "Lack of progress, procrastination, learn from failure"
+        ],
+        "Knight of Pentacles": [
+            "Arcanum": "Knight",
+            "Suit": "Pentacles",
+            "Element": "Earth",
+            "Keywords": "Hard work, productivity, routine, conservatism, efficiency",
+            "Meaning": "Hard work, productivity, routine, conservatism",
+            "Reversed": "Self-discipline, boredom, feeling 'stuck', perfectionism"
+        ],
+        "Queen of Pentacles": [
+            "Arcanum": "Queen",
+            "Suit": "Pentacles",
+            "Element": "Earth",
+            "Keywords": "Nurturing, practical, providing financially, a working parent",
+            "Meaning": "Nurturing, practical, providing financially, a working parent",
+            "Reversed": "Financial independence, self-care, work-home conflict"
+        ],
+        "King of Pentacles": [
+            "Arcanum": "King",
+            "Suit": "Pentacles",
+            "Element": "Earth",
+            "Keywords": "Wealth, business, leadership, security, discipline, abundance",
+            "Meaning": "Wealth, business, leadership, security, discipline, abundance",
+            "Reversed": "Financially inept, obsessed with wealth and status, stubborn"
+        ]
     ]
 
     init() {
