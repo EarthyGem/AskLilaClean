@@ -1,6 +1,6 @@
 import UIKit
 
-class WishSpreadViewController: UIViewController, UIScrollViewDelegate {
+class WishSpreadViewController: UIViewController, UIScrollViewDelegate, ShuffleRitualDelegate {
     private let questionField = UITextField()
     private let askButton = UIButton(type: .system)
     private let resultLabel = UILabel()
@@ -10,6 +10,12 @@ class WishSpreadViewController: UIViewController, UIScrollViewDelegate {
     private var cardViews = [UIImageView]()
     private var currentDeckType: TarotDeckType = .churchOfLight
     private var dealtCards: [ChurchOfLightTarotCard] = []
+    private var dealtRiderWaiteCards: [RiderWaiteTarotCard] = []
+    private var deckManager = ChurchOfLightDeckManager()
+    private var riderWaiteDeckManager = RiderWaiteDeckManager()
+    private var question: String = ""
+    private var shuffledDeck: [ChurchOfLightTarotCard] = []
+    private var shuffledRiderWaiteDeck: [RiderWaiteTarotCard] = []
 
     private let scrollView = UIScrollView()
     private let spreadContainer = UIView()
@@ -42,15 +48,20 @@ class WishSpreadViewController: UIViewController, UIScrollViewDelegate {
         view.addSubview(scrollView)
 
         serviceSelector.selectedSegmentIndex = 0
+        serviceSelector.addTarget(self, action: #selector(serviceChanged), for: .valueChanged)
         deckTypeSelector.selectedSegmentIndex = 0
+        deckTypeSelector.addTarget(self, action: #selector(deckTypeChanged), for: .valueChanged)
         serviceSelector.translatesAutoresizingMaskIntoConstraints = false
         deckTypeSelector.translatesAutoresizingMaskIntoConstraints = false
-        questionField.placeholder = "Enter your question for the Wish Spread"
+        questionField.placeholder = "Enter your wish for the Wish Spread"
         questionField.borderStyle = .roundedRect
         askButton.setTitle("Ask the Cards", for: .normal)
         questionField.translatesAutoresizingMaskIntoConstraints = false
         askButton.translatesAutoresizingMaskIntoConstraints = false
         resultLabel.translatesAutoresizingMaskIntoConstraints = false
+        resultLabel.numberOfLines = 0
+        resultLabel.textAlignment = .left
+        resultLabel.font = UIFont.systemFont(ofSize: 16)
         askButton.addTarget(self, action: #selector(handleAsk), for: .touchUpInside)
 
         [serviceSelector, deckTypeSelector, questionField, askButton, resultLabel].forEach {
@@ -157,7 +168,253 @@ class WishSpreadViewController: UIViewController, UIScrollViewDelegate {
 
 
     @objc private func handleAsk() {
-        print("🔮 Ask button tapped – coming soon!")
+        view.endEditing(true)
+        question = questionField.text ?? ""
+        guard !question.isEmpty else {
+            resultLabel.text = "Please enter your wish."
+            return
+        }
+
+        // Reset cards to show backs
+        let backImageName = currentDeckType == .churchOfLight ? "col_cardBack" : "rw_cardBack"
+        for cardView in cardViews {
+            cardView.image = UIImage(named: backImageName)
+            cardView.transform = .identity
+        }
+
+        resultLabel.text = "Preparing shuffle ritual..."
+        launchShuffleRitual()
+    }
+
+    private func launchShuffleRitual() {
+        let shuffleVC: ShuffleRitualViewController
+
+        switch currentDeckType {
+        case .churchOfLight:
+            deckManager = ChurchOfLightDeckManager()
+            shuffleVC = ShuffleRitualViewController(
+                churchOfLightDeck: deckManager.deck,
+                deckType: .churchOfLight
+            )
+        case .riderWaite:
+            riderWaiteDeckManager = RiderWaiteDeckManager()
+            shuffleVC = ShuffleRitualViewController(
+                riderWaiteDeck: riderWaiteDeckManager.deck,
+                deckType: .riderWaite
+            )
+        }
+
+        shuffleVC.delegate = self
+        shuffleVC.modalPresentationStyle = .fullScreen
+        present(shuffleVC, animated: true, completion: nil)
+    }
+
+    @objc private func serviceChanged() {
+        switch serviceSelector.selectedSegmentIndex {
+        case 0:
+            TarotAIServiceManager.shared.currentProvider = .openAI
+        case 1:
+            TarotAIServiceManager.shared.currentProvider = .claude
+        case 2:
+            TarotAIServiceManager.shared.currentProvider = .huggingFace
+        default:
+            break
+        }
+    }
+
+    @objc private func deckTypeChanged() {
+        currentDeckType = deckTypeSelector.selectedSegmentIndex == 0 ? .churchOfLight : .riderWaite
+        let backImageName = currentDeckType == .churchOfLight ? "col_cardBack" : "rw_cardBack"
+        for cardView in cardViews {
+            cardView.image = UIImage(named: backImageName)
+            cardView.transform = .identity
+        }
+    }
+
+    // MARK: - ShuffleRitualDelegate
+    func shuffleRitualDidComplete(shuffledDeck: [ChurchOfLightTarotCard]) {
+        self.shuffledDeck = shuffledDeck
+        dealtCards = Array(shuffledDeck.prefix(15))
+        resultLabel.text = "Reading..."
+        dealAndInterpretCards()
+    }
+
+    func shuffleRitualDidCompleteRiderWaite(shuffledDeck: [RiderWaiteTarotCard]) {
+        self.shuffledRiderWaiteDeck = shuffledDeck
+        dealtRiderWaiteCards = Array(shuffledDeck.prefix(15))
+        resultLabel.text = "Reading..."
+        dealAndInterpretRiderWaiteCards()
+    }
+
+    private func dealAndInterpretCards() {
+        // Flip cards with animation
+        for (i, card) in dealtCards.enumerated() {
+            let cardView = cardViews[i]
+            let imageName = getChurchOfLightImageName(for: card)
+
+            DispatchQueue.main.asyncAfter(deadline: .now() + Double(i) * 0.15) {
+                UIView.transition(with: cardView, duration: 0.3, options: .transitionFlipFromLeft) {
+                    cardView.image = UIImage(named: imageName)
+                    if card.isReversed {
+                        cardView.transform = CGAffineTransform(rotationAngle: .pi)
+                    }
+                }
+            }
+        }
+
+        // Interpret after all cards are dealt
+        DispatchQueue.main.asyncAfter(deadline: .now() + Double(dealtCards.count) * 0.15 + 0.5) {
+            self.interpretWishSpreadChurchOfLight()
+        }
+    }
+
+    private func dealAndInterpretRiderWaiteCards() {
+        // Flip cards with animation
+        for (i, card) in dealtRiderWaiteCards.enumerated() {
+            let cardView = cardViews[i]
+            let imageName = getRiderWaiteImageName(for: card)
+
+            DispatchQueue.main.asyncAfter(deadline: .now() + Double(i) * 0.15) {
+                UIView.transition(with: cardView, duration: 0.3, options: .transitionFlipFromLeft) {
+                    cardView.image = UIImage(named: imageName)
+                    if card.isReversed {
+                        cardView.transform = CGAffineTransform(rotationAngle: .pi)
+                    }
+                }
+            }
+        }
+
+        // Interpret after all cards are dealt
+        DispatchQueue.main.asyncAfter(deadline: .now() + Double(dealtRiderWaiteCards.count) * 0.15 + 0.5) {
+            self.interpretWishSpreadRiderWaite()
+        }
+    }
+
+    private func interpretWishSpreadChurchOfLight() {
+        let cardNames = dealtCards.map { "\($0.name)\($0.isReversed ? " (Reversed)" : "")" }
+        let promptBuilder = WishPromptBuilder()
+        let prompt = promptBuilder.buildPrompt(question: question, cardNames: cardNames, deckType: .churchOfLight)
+
+        TarotAIServiceManager.shared.currentService.generateTarotReading(prompt: prompt) { [weak self] result in
+            DispatchQueue.main.async {
+                switch result {
+                case .success(let answer):
+                    self?.resultLabel.text = answer.trimmingCharacters(in: .whitespacesAndNewlines)
+                case .failure(let error):
+                    self?.resultLabel.text = "Error: \(error.localizedDescription)"
+                }
+            }
+        }
+    }
+
+    private func interpretWishSpreadRiderWaite() {
+        let cardNames = dealtRiderWaiteCards.map { "\($0.name)\($0.isReversed ? " (Reversed)" : "")" }
+        let promptBuilder = WishPromptBuilder()
+        let prompt = promptBuilder.buildPrompt(question: question, cardNames: cardNames, deckType: .riderWaite)
+
+        TarotAIServiceManager.shared.currentService.generateTarotReading(prompt: prompt) { [weak self] result in
+            DispatchQueue.main.async {
+                switch result {
+                case .success(let answer):
+                    self?.resultLabel.text = answer.trimmingCharacters(in: .whitespacesAndNewlines)
+                case .failure(let error):
+                    self?.resultLabel.text = "Error: \(error.localizedDescription)"
+                }
+            }
+        }
+    }
+
+    // Image name mapping (same as other view controllers)
+    private func getChurchOfLightImageName(for card: ChurchOfLightTarotCard) -> String {
+        guard let arcanum = card.arcanum else { return "col_cardBack" }
+
+        if arcanum.contains(where: { $0.isNumber || $0 == "0" }) {
+            // Major Arcana
+            let number = arcanum.trimmingCharacters(in: .letters).trimmingCharacters(in: .whitespaces)
+            if let num = Int(number) {
+                return String(format: "col_major%02d", num)
+            } else if arcanum == "0" {
+                return "col_major00"
+            }
+        }
+
+        // Minor Arcana
+        if let suit = card.suit {
+            let suitLetter: String
+            switch suit.lowercased() {
+            case "scepters", "wands": suitLetter = "w"
+            case "cups": suitLetter = "c"
+            case "coins", "pentacles": suitLetter = "p"
+            case "swords": suitLetter = "s"
+            default: return "col_cardBack"
+            }
+
+            let name = card.name.lowercased()
+            if name.contains("king") {
+                return "col_\(suitLetter)k"
+            } else if name.contains("queen") {
+                return "col_\(suitLetter)q"
+            } else if name.contains("knight") || name.contains("prince") {
+                return "col_\(suitLetter)n"
+            } else if name.contains("page") || name.contains("youth") {
+                return "col_\(suitLetter)p"
+            } else if name.contains("ace") {
+                return "col_\(suitLetter)01"
+            } else {
+                for i in 2...10 {
+                    if name.contains(String(i)) || name.contains(numberWord(i)) {
+                        return String(format: "col_%@%02d", suitLetter, i)
+                    }
+                }
+            }
+        }
+
+        return "col_cardBack"
+    }
+
+    private func getRiderWaiteImageName(for card: RiderWaiteTarotCard) -> String {
+        guard let arcanum = card.arcanum else { return "rw_cardBack" }
+
+        if let arcanumNum = Int(arcanum), arcanumNum >= 0 && arcanumNum <= 21 {
+            return String(format: "rw_major%02d", arcanumNum)
+        }
+
+        if let suit = card.suit {
+            let suitLetter: String
+            switch suit.lowercased() {
+            case "wands": suitLetter = "w"
+            case "cups": suitLetter = "c"
+            case "pentacles", "coins": suitLetter = "p"
+            case "swords": suitLetter = "s"
+            default: return "rw_cardBack"
+            }
+
+            let name = card.name.lowercased()
+            if name.contains("king") {
+                return "rw_\(suitLetter)k"
+            } else if name.contains("queen") {
+                return "rw_\(suitLetter)q"
+            } else if name.contains("knight") {
+                return "rw_\(suitLetter)n"
+            } else if name.contains("page") || name.contains("youth") {
+                return "rw_\(suitLetter)p"
+            } else if name.contains("ace") {
+                return "rw_\(suitLetter)01"
+            } else {
+                for i in 2...10 {
+                    if name.contains(String(i)) || name.contains(numberWord(i)) {
+                        return String(format: "rw_%@%02d", suitLetter, i)
+                    }
+                }
+            }
+        }
+
+        return "rw_cardBack"
+    }
+
+    private func numberWord(_ num: Int) -> String {
+        let words = ["", "", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
+        return num < words.count ? words[num] : ""
     }
 }
 

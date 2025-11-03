@@ -9,7 +9,7 @@
 import Foundation
 import UIKit
 
-class HoroscopeSpreadViewController: UIViewController {
+class HoroscopeSpreadViewController: UIViewController, ShuffleRitualDelegate {
     private let questionField = UITextField()
     private let askButton = UIButton(type: .system)
     private let resultLabel = UILabel()
@@ -21,6 +21,8 @@ class HoroscopeSpreadViewController: UIViewController {
     private var dealtCards: [ChurchOfLightTarotCard] = []
     private var dealtRiderWaiteCards: [RiderWaiteTarotCard] = []
     private var currentDeckType: TarotDeckType = .churchOfLight
+    private var shuffledDeck: [ChurchOfLightTarotCard] = []
+    private var shuffledRiderWaiteDeck: [RiderWaiteTarotCard] = []
     
     // Array of card views for all 12 cards
     private var cardViews = [UIImageView]()
@@ -324,30 +326,54 @@ class HoroscopeSpreadViewController: UIViewController {
             resultLabel.text = "Please enter a question."
             return
         }
-        
+
         // Reset cards to show backs with the correct deck-specific image
         let backImageName = currentDeckType == .churchOfLight ? "col_cardBack" : "rw_cardBack"
         for cardView in cardViews {
             cardView.image = UIImage(named: backImageName)
             cardView.transform = .identity
         }
-        
-        // Handle different deck types
+
+        resultLabel.text = "Preparing shuffle ritual..."
+        launchShuffleRitual()
+    }
+
+    private func launchShuffleRitual() {
+        let shuffleVC: ShuffleRitualViewController
+
         switch currentDeckType {
         case .churchOfLight:
             deckManager = ChurchOfLightDeckManager()
-            deckManager.shuffleAndCut(times: 3)
-            dealtCards = Array(deckManager.deck.prefix(12))
-            interpretChurchOfLightHoroscope()
-            
+            shuffleVC = ShuffleRitualViewController(
+                churchOfLightDeck: deckManager.deck,
+                deckType: .churchOfLight
+            )
         case .riderWaite:
             riderWaiteDeckManager = RiderWaiteDeckManager()
-            riderWaiteDeckManager.shuffleAndCut(times: 3)
-            dealtRiderWaiteCards = Array(riderWaiteDeckManager.deck.prefix(12))
-            interpretRiderWaiteHoroscope()
+            shuffleVC = ShuffleRitualViewController(
+                riderWaiteDeck: riderWaiteDeckManager.deck,
+                deckType: .riderWaite
+            )
         }
-        
+
+        shuffleVC.delegate = self
+        shuffleVC.modalPresentationStyle = .fullScreen
+        present(shuffleVC, animated: true, completion: nil)
+    }
+
+    // MARK: - ShuffleRitualDelegate
+    func shuffleRitualDidComplete(shuffledDeck: [ChurchOfLightTarotCard]) {
+        self.shuffledDeck = shuffledDeck
+        dealtCards = Array(shuffledDeck.prefix(12))
         resultLabel.text = "Reading..."
+        interpretChurchOfLightHoroscope()
+    }
+
+    func shuffleRitualDidCompleteRiderWaite(shuffledDeck: [RiderWaiteTarotCard]) {
+        self.shuffledRiderWaiteDeck = shuffledDeck
+        dealtRiderWaiteCards = Array(shuffledDeck.prefix(12))
+        resultLabel.text = "Reading..."
+        interpretRiderWaiteHoroscope()
     }
     
     private func interpretChurchOfLightHoroscope() {

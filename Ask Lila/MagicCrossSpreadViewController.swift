@@ -3,7 +3,7 @@
 
 import UIKit
 
-class MagicCrossSpreadViewController: UIViewController, UIScrollViewDelegate {
+class MagicCrossSpreadViewController: UIViewController, UIScrollViewDelegate, ShuffleRitualDelegate {
     private let scrollView = UIScrollView()
     private let contentView = UIView()
 
@@ -20,6 +20,8 @@ class MagicCrossSpreadViewController: UIViewController, UIScrollViewDelegate {
     private var question: String = ""
     private var dealtCards: [ChurchOfLightTarotCard] = []
     private var dealtRiderWaiteCards: [RiderWaiteTarotCard] = []
+    private var shuffledDeck: [ChurchOfLightTarotCard] = []
+    private var shuffledRiderWaiteDeck: [RiderWaiteTarotCard] = []
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -180,20 +182,46 @@ class MagicCrossSpreadViewController: UIViewController, UIScrollViewDelegate {
             cardView.transform = .identity
         }
 
+        resultLabel.text = "Preparing shuffle ritual..."
+        launchShuffleRitual()
+    }
+
+    private func launchShuffleRitual() {
+        let shuffleVC: ShuffleRitualViewController
+
         switch currentDeckType {
         case .churchOfLight:
             deckManager = ChurchOfLightDeckManager()
-            deckManager.shuffleAndCut(times: 3)
-            dealtCards = Array(deckManager.deck.prefix(13))
-            interpretMagicCrossChurchOfLight()
+            shuffleVC = ShuffleRitualViewController(
+                churchOfLightDeck: deckManager.deck,
+                deckType: .churchOfLight
+            )
         case .riderWaite:
             riderWaiteDeckManager = RiderWaiteDeckManager()
-            riderWaiteDeckManager.shuffleAndCut(times: 3)
-            dealtRiderWaiteCards = Array(riderWaiteDeckManager.deck.prefix(13))
-            interpretMagicCrossRiderWaite()
+            shuffleVC = ShuffleRitualViewController(
+                riderWaiteDeck: riderWaiteDeckManager.deck,
+                deckType: .riderWaite
+            )
         }
 
+        shuffleVC.delegate = self
+        shuffleVC.modalPresentationStyle = .fullScreen
+        present(shuffleVC, animated: true, completion: nil)
+    }
+
+    // MARK: - ShuffleRitualDelegate
+    func shuffleRitualDidComplete(shuffledDeck: [ChurchOfLightTarotCard]) {
+        self.shuffledDeck = shuffledDeck
+        dealtCards = Array(shuffledDeck.prefix(13))
         resultLabel.text = "Reading..."
+        interpretMagicCrossChurchOfLight()
+    }
+
+    func shuffleRitualDidCompleteRiderWaite(shuffledDeck: [RiderWaiteTarotCard]) {
+        self.shuffledRiderWaiteDeck = shuffledDeck
+        dealtRiderWaiteCards = Array(shuffledDeck.prefix(13))
+        resultLabel.text = "Reading..."
+        interpretMagicCrossRiderWaite()
     }
 
     private func interpretMagicCrossChurchOfLight() {
